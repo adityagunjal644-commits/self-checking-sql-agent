@@ -1,0 +1,122 @@
+{
+  "How many customers are there?": {
+    "passed": true,
+    "sql": "SELECT COUNT(*) FROM customers;"
+  },
+  "How many accounts are there?": {
+    "passed": true,
+    "sql": "SELECT COUNT(*) FROM accounts;"
+  },
+  "How many transactions are there?": {
+    "passed": true,
+    "sql": "SELECT COUNT(*) FROM transactions;"
+  },
+  "List the names of customers from Pune": {
+    "passed": true,
+    "sql": "SELECT name FROM customers WHERE city = 'Pune';"
+  },
+  "List the names of customers from Nashik": {
+    "passed": true,
+    "sql": "SELECT name FROM customers WHERE city = 'Nashik';"
+  },
+  "Which city does Priya live in?": {
+    "passed": true,
+    "sql": "SELECT c.city FROM customers c WHERE c.name = 'Priya';"
+  },
+  "How many customers live in each city?": {
+    "passed": true,
+    "sql": "SELECT city, COUNT(*) AS customer_count FROM customers GROUP BY city;"
+  },
+  "What is the total balance of all accounts?": {
+    "passed": true,
+    "sql": "SELECT SUM(balance) FROM accounts;"
+  },
+  "What is the average balance of savings accounts?": {
+    "passed": true,
+    "sql": "SELECT AVG(balance) FROM accounts WHERE account_type = 'savings';"
+  },
+  "What is the highest account balance?": {
+    "passed": true,
+    "sql": "SELECT MAX(balance) FROM accounts;"
+  },
+  "What is the lowest account balance?": {
+    "passed": true,
+    "sql": "SELECT MIN(balance) FROM accounts;"
+  },
+  "How many accounts are there of each account type?": {
+    "passed": true,
+    "sql": "SELECT account_type, COUNT(*) AS account_count\nFROM accounts\nGROUP BY account_type;"
+  },
+  "What is the total balance for each account type?": {
+    "passed": true,
+    "sql": "SELECT account_type, SUM(balance) AS total_balance\nFROM accounts\nGROUP BY account_type;"
+  },
+  "Which customer has the highest total balance?": {
+    "passed": true,
+    "sql": "SELECT c.id, c.name, c.city \nFROM customers c \nJOIN accounts a ON c.id = a.customer_id \nGROUP BY c.id, c.name, c.city \nORDER BY SUM(a.balance) DESC \nLIMIT 1;"
+  },
+  "List names of customers with more than one account": {
+    "passed": true,
+    "sql": "SELECT c.name\nFROM customers c\nJOIN accounts a ON c.id = a.customer_id\nGROUP BY c.id, c.name\nHAVING COUNT(a.id) > 1;"
+  },
+  "What is the total amount of all debit transactions?": {
+    "passed": true,
+    "sql": "SELECT SUM(amount) AS total_debit_amount \nFROM transactions \nWHERE txn_type = 'debit';"
+  },
+  "What is the total amount of all credit transactions?": {
+    "passed": true,
+    "sql": "SELECT SUM(amount) FROM transactions WHERE txn_type = 'credit';"
+  },
+  "How many debit transactions are there?": {
+    "passed": true,
+    "sql": "SELECT COUNT(*) FROM transactions WHERE txn_type = 'debit';"
+  },
+  "What is the total debit amount for each category?": {
+    "passed": true,
+    "sql": "SELECT category, SUM(amount) AS total_debit_amount \nFROM transactions \nWHERE txn_type = 'debit' \nGROUP BY category;"
+  },
+  "Which category has the highest total debit amount?": {
+    "passed": true,
+    "sql": "SELECT category \nFROM transactions \nWHERE txn_type = 'debit' \nGROUP BY category \nORDER BY SUM(amount) DESC \nLIMIT 1;"
+  },
+  "What is the total spending on food?": {
+    "passed": true,
+    "sql": "SELECT SUM(amount) FROM transactions WHERE txn_type = 'debit' AND category = 'food';"
+  },
+  "How many rent transactions are there?": {
+    "passed": true,
+    "sql": "SELECT COUNT(*) FROM transactions WHERE category = 'rent';"
+  },
+  "What is the largest single debit amount?": {
+    "passed": true,
+    "sql": "SELECT MAX(amount) FROM transactions WHERE txn_type = 'debit';"
+  },
+  "What is the average salary transaction amount?": {
+    "passed": true,
+    "sql": "SELECT AVG(amount) \nFROM transactions \nWHERE category = 'salary';"
+  },
+  "How many transactions happened in March 2026?": {
+    "passed": true,
+    "sql": "SELECT COUNT(*) FROM transactions WHERE txn_date >= '2026-03-01' AND txn_date < '2026-04-01';"
+  },
+  "What is the total debit amount in January 2026?": {
+    "passed": true,
+    "sql": "SELECT SUM(amount) AS total_debit_amount \nFROM transactions \nWHERE txn_type = 'debit' \n  AND txn_date >= '2026-01-01' \n  AND txn_date < '2026-02-01';"
+  },
+  "Who are the top 3 customers by total debit spending?": {
+    "passed": true,
+    "sql": "SELECT c.id, c.name, SUM(t.amount) AS total_debit\nFROM customers c\nJOIN accounts a ON c.id = a.customer_id\nJOIN transactions t ON a.id = t.account_id\nWHERE t.txn_type = 'debit'\nGROUP BY c.id, c.name\nORDER BY total_debit DESC\nLIMIT 3;"
+  },
+  "Which city spent the most on food?": {
+    "passed": true,
+    "sql": "SELECT c.city\nFROM customers c\nJOIN accounts a ON c.id = a.customer_id\nJOIN transactions t ON a.id = t.account_id\nWHERE t.category = 'food' AND t.txn_type = 'debit'\nGROUP BY c.city\nORDER BY SUM(t.amount) DESC\nLIMIT 1;"
+  },
+  "What is the total travel spending of customers from Mumbai?": {
+    "passed": true,
+    "sql": "SELECT SUM(t.amount) AS total_travel_spending\nFROM transactions t\nJOIN accounts a ON t.account_id = a.id\nJOIN customers c ON a.customer_id = c.id\nWHERE c.city = 'Mumbai' \n  AND t.txn_type = 'debit' \n  AND t.category = 'travel';"
+  },
+  "What is the date of the latest transaction?": {
+    "passed": true,
+    "sql": "SELECT MAX(txn_date) FROM transactions;"
+  }
+}
