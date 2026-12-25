@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-const API = "http://localhost:8000/ask";
+const API = (import.meta.env.VITE_API_URL  || "http://localhost:8000")
 const examples = [
   "Top 5 customers by total spending",
   "Total debit amount for each category",
