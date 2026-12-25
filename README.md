@@ -67,3 +67,6 @@ npm run dev
 - Three small tables of sample data
 - No user logins
 - The AI reviewer can be wrong
+## Live demo
+
+https://self-checking-sql-agent.vercel.app
